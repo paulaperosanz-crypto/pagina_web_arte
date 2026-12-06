@@ -1,0 +1,70 @@
+body {
+  min-height: 100vh;
+  background-color: #F5F1E8;
+  background-image: url("imagenes/fondo1.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+h1 {
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  font-size: clamp(2.25rem, 7vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  margin-bottom: clamp(2rem, 6vw, 5rem);
+  color: #000;
+}
+
+figcaption {
+  font: bold 90% monospace;
+  font-size: 15px;
+  font-weight: 400;
+  font-style: normal;
+  text-align: left;
+  margin-top: 6px;
+}
+
+.ilustracion-horizontal {
+  display: block;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 5 / 4;
+  object-fit: contain;
+}
+
+.galeria-obras {
+  --bs-gutter-y: 75px;
+}
+
+.obra-final {
+  text-align: center;
+}
+
+.obra-final img {
+  max-width: min(100%, 520px);
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+}
+
+.pie-pagina {
+  margin-top: 90px;
+  padding: 18px 16px;
+  background-color: #181818;
+  color: #fff;
+  text-align: center;
+}
+
+.logo-web {
+  width: min(350px, 45vw);
+  height: auto;
+}
+
+.obra-destacada {
+    width: calc(100% - 80px);
+    max-width: 3000px;
+    margin-bottom: 75px;
+}
