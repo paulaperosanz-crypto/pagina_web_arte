@@ -1,16 +1,13 @@
 <?php
-$conexion = new PDO(
-    'mysql:host=127.0.0.1;port=3306;dbname=web_arte;charset=utf8mb4',
-    getenv('WEB_ARTE_USUARIO'),
-    getenv('WEB_ARTE_CLAVE')
-);
+require __DIR__ . '/conexion.php';
 
 $consulta = $conexion->query(
-    'SELECT archivo_imagen, texto_alternativo, pie_de_foto FROM obras ORDER BY orden'
+    'SELECT archivo_imagen, texto_alternativo, pie_de_foto, distribucion
+     FROM obras
+     ORDER BY orden, id'
 );
 
 $obras = $consulta->fetchAll(PDO::FETCH_ASSOC);
-$destacada = $obras[0];
 ?>
 
 <!DOCTYPE html>
@@ -35,37 +32,47 @@ $destacada = $obras[0];
 
     <main>
         <h1 class="text-center">HIGHLIGHT</h1>
-        <figure class="mx-auto obra-destacada">
-            <img class="img-fluid" src="imagenes/<?= htmlspecialchars($destacada['archivo_imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($destacada['texto_alternativo'], ENT_QUOTES, 'UTF-8') ?>">
-            <?php if (!empty($destacada['pie_de_foto'])): ?>
-            <figcaption><?= htmlspecialchars($destacada['pie_de_foto'], ENT_QUOTES, 'UTF-8') ?></figcaption>
-            <?php endif; ?>
+
+       <div class="container-fluid px-3" style="max-width: 3000px;">
+        <div class="row gx-4 justify-content-center galeria-obras">
+
+    <?php foreach ($obras as $obra): ?>
+      <?php
+      $distribucion = $obra['distribucion'];
+
+      if ($distribucion === 'media_fila') {
+          $claseColumna = 'col-12 col-md-6';
+          $claseImagen = 'ilustracion-horizontal';
+      } else {
+          $claseColumna = 'col-12';
+          $claseImagen = $distribucion === 'destacada' ? 'img-fluid w-100' : 'img-fluid';
+      }
+      ?>
+
+      <div class="<?= $claseColumna ?>">
+        <?php if ($distribucion === 'destacada'): ?>
+          <figure class="mx-auto" style="width: calc(100% - 80px); max-width: 3000px; margin-bottom: 75px;">
+        <?php elseif ($distribucion === 'centrada'): ?>
+          <figure class="m-0 obra-final">
+        <?php else: ?>
+          <figure class="m-0">
+        <?php endif; ?>
+
+          <img
+            class="<?= $claseImagen ?>"
+            src="imagenes/<?= htmlspecialchars($obra['archivo_imagen'], ENT_QUOTES, 'UTF-8') ?>"
+            alt="<?= htmlspecialchars($obra['texto_alternativo'], ENT_QUOTES, 'UTF-8') ?>"
+          >
+
+          <?php if ($distribucion === 'destacada' && !empty($obra['pie_de_foto'])): ?>
+            <figcaption><?= htmlspecialchars($obra['pie_de_foto'], ENT_QUOTES, 'UTF-8') ?></figcaption>
+          <?php endif; ?>
         </figure>
+      </div>
+    <?php endforeach; ?>
 
-
-        <div class="container-fluid px-3" style="max-width: 3000px;">
-            <div class="row gx-4 justify-content-center galeria-obras">
-
-                <div class="col-12 col-md-6">
-                    <figure class="m-0">
-                        <img class="ilustracion-horizontal" src="imagenes/<?= htmlspecialchars($obras[1]['archivo_imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($obras[1]['texto_alternativo'], ENT_QUOTES, 'UTF-8') ?>">
-                    </figure>
-                </div>
-
-                <div class="col-12 col-md-6">
-                    <figure class="m-0">
-                        <img class="ilustracion-horizontal" src="imagenes/<?= htmlspecialchars($obras[2]['archivo_imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($obras[2]['texto_alternativo'], ENT_QUOTES, 'UTF-8') ?>">
-                    </figure>
-                </div>
-
-                <div class="col-10 col-md-5">
-                    <figure class="m-0 obra-final">
-                        <img class="img-fluid" src="imagenes/<?= htmlspecialchars($obras[3]['archivo_imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($obras[3]['texto_alternativo'], ENT_QUOTES, 'UTF-8') ?>">
-                    </figure>
-                </div>
-
-            </div>
-        </div>
+  </div>
+</div>
     </main>
 
     <footer class="pie-pagina">
